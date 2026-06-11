@@ -78,7 +78,49 @@
         speed: 6,
         dx: 6,
         dy: 4
+        };
+        //bola
+        const ball = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: 10,
+            speed: 6,
+            dx: 6, 
+            dy: 4
+        };
+        // controles
+        const keys = {
+            arrowUp: false,
+            arrrowDown: false,
+            w: false,
+            s: false,
+        };
+        document.addEventlistener('keydown' , (e) => {
+            if (e.key in keys) {
+                keys[e.key] = true;
+                e.preventDefault();
+            }
+            if (e.key === ' ') {
+                paused = !paused;
+                epreventDefault();
+            }
+            if (e.key === 'Enter' && gameOVer) {
+                resetGame();
+            }
+        });
+        document.addEventLister('keyup,', (e) => {
+            if (e.key in keys){
+                keys[e.key] = faslse;
+            }
+        });
+        function resetBall(direction = 1) {
+            ball.x = canvas. width / 2;
+            ball.y = canvas.height / 2;
+            ball.speed = 6;
+            ball.dx = 6 * direction;
+            ball.dy = (Math.random() * 4 - 2);
         }
+        function resetGame() {}
     </script>
 </body>
 </html>
