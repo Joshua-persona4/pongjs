@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong</title>
+<style>
+    {
+        margin: 0;
+        padding: 0;
+        box-sizi ng: border-box;
+    }
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #1a1a2e;
+        font-family: 'Courier New', monospace;
+    }
+    .game-container {
+        text-align: center;
+    }
+    h1 {
+        color: #fff;
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+    .score {
+        color: #fff;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    canvas {
+        border: 4px solid #fff;
+        border-radius: 4px;
+        display: block;
+        margin: 0 auto;
+    }
+    .instructions {
+        color: #888;
+        margin-top: 15px;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+    <div class="game-container">
+        <h1> PONG</h1>
+        <div>
+            <span id="player-score">0</span> - <span id="cpu-score">0</span>
+        </div>
+        <canvas id="pong" width="800" height="500"></canvas>
+            <p class="instructions">Use ↑ ↓ ou W S para mover / ESPAÇO para pausar</p>
+    </div>
+    <script>
+        const canas = document.getElement ById('pong');
+        const ctx = canvas.getContext('2d');
+        //estado do jogo
+        let paused = false;
+        let gameOver=false;
+        const WINNING_SCORE = 7;
+        //raquete do jogador
+        const player = {
+            x: 20,
+            y: canvas.height / 2 - 50,
+            width: 12,
+            height: 100,
+            speed: 8,
+            score: 0,
+            dy: 0
+        };
+        //raquete do cpu
+        const cpu = {
+        x: canvas.width - 32,
+        y: cavandas.heigth / 2-50,
+        radius: 10,
+        speed: 6,
+        dx: 6,
+        dy: 4
+        }
+    </script>
+</body>
+</html>
