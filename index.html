@@ -120,7 +120,26 @@
             ball.dx = 6 * direction;
             ball.dy = (Math.random() * 4 - 2);
         }
-        function resetGame() {}
+        function resetGame() {
+        player.score = 0;
+        cpu.score = 0;
+        gameOver = false;
+        paused = false;
+        updateScoreDisplay();
+        resetBall();
+        }
+        function updateScoreDisplay () {
+            document.getElementById ('player-score').textContent = player.score;
+            document.getElementById ('cpu-score').textContent = cpu.score;
+        }
+        function  drawRect (x, y, w, h, color = '#fff') {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, w, h)
+        }
+        function drawCirlcle () {
+            ctx.fillStyle = color;
+            
+        }
     </script>
 </body>
 </html>
